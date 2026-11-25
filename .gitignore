@@ -1,0 +1,9 @@
+target/
+build/
+.idea/
+*.iml
+.env
+.vscode/
+*.log
+local.properties
+.gradle/
