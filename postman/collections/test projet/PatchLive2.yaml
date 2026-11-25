@@ -1,0 +1,8 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8081/api/v1/races/1/status
+method: PATCH
+body:
+  type: json
+  content: '{"status":"LIVE"}'
+order: 8000

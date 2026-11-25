@@ -1,0 +1,8 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8081/api/v1/drivers
+method: POST
+body:
+  type: json
+  content: '{"firstName":"Marco","lastName":"Bianchi","number":16,"nationality":"Italian","teamId":1}'
+order: 2000

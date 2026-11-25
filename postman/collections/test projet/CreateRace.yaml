@@ -1,0 +1,8 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8081/api/v1/races
+method: POST
+body:
+  type: json
+  content: '{"name":"Monaco Grand Prix","circuit":"Circuit de Monaco","raceDate":"2027-05-23"}'
+order: 5000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: " http://localhost:8081/api/v1/teams"
+method: POST
+body:
+  type: json
+  content: '{"name":"Scuderia Rosso","country":"Italy"}'
+order: 1000
