@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:8083/ws
+method: POST
+headers:
+  Content-Type: text/xml
+body:
+  type: xml
+  content: "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:fia=\"http://f1tracker.com/fia\">\r
+
+    \  <soapenv:Header/>\r
+
+    \  <soapenv:Body>\r
+
+    \    <fia:checkLicenseRequest>\r
+
+    \      <fia:driverNumber>16</fia:driverNumber>\r
+
+    \    </fia:checkLicenseRequest>\r
+
+    \  </soapenv:Body>\r
+
+    </soapenv:Envelope>"
+order: 1000

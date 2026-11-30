@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/races
+method: GET
+body:
+  type: json
+  content: '{ "status": "LIVE" }'
+order: 1000
