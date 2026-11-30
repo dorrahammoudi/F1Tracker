@@ -1,7 +1,12 @@
 package com.f1tracker.race_service.config;
 
-import com.f1tracker.race_service.model.*;
-import com.f1tracker.race_service.repository.*;
+import com.f1tracker.race_service.model.Driver;
+import com.f1tracker.race_service.model.Race;
+import com.f1tracker.race_service.model.RaceStatus;
+import com.f1tracker.race_service.model.Team;
+import com.f1tracker.race_service.repository.DriverRepository;
+import com.f1tracker.race_service.repository.RaceRepository;
+import com.f1tracker.race_service.repository.TeamRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
