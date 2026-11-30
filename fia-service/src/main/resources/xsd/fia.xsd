@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:fia="http://f1tracker.com/fia"
+           targetNamespace="http://f1tracker.com/fia"
+           elementFormDefault="qualified">
+
+  <!-- A driver number is between 1 and 99 -->
+  <xs:simpleType name="driverNumberType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="99"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Operation 1: checkLicense -->
+  <xs:element name="checkLicenseRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="driverNumber" type="fia:driverNumberType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="checkLicenseResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="driverNumber" type="fia:driverNumberType"/>
+        <xs:element name="holderName" type="xs:string"/>
+        <xs:element name="licenseNumber" type="xs:string"/>
+        <xs:element name="validUntil" type="xs:date"/>
+        <xs:element name="valid" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Operation 2: getPenalties -->
+  <xs:element name="getPenaltiesRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="driverNumber" type="fia:driverNumberType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="penaltyInfo">
+    <xs:sequence>
+      <xs:element name="id" type="xs:long"/>
+      <xs:element name="raceName" type="xs:string"/>
+      <xs:element name="type" type="xs:string"/>
+      <xs:element name="seconds" type="xs:int"/>
+      <xs:element name="reason" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="getPenaltiesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="driverNumber" type="fia:driverNumberType"/>
+        <xs:element name="penalty" type="fia:penaltyInfo" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
